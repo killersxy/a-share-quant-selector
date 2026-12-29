@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股量化选股 · 每日看板 2026-12-28</title>
+<style>
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --ink: #1a1d24; --muted: #6b7280;
+  --line: #e5e7eb; --up: #d93025; --dn: #188038; --accent: #1a56db;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-top: 18px; }
+h2 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 500;
+  padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid #f0f1f3; white-space: nowrap; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.nm { font-weight: 500; }
+td.sub { color: var(--muted); font-size: 12px; white-space: normal; }
+span.code { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.nd { font-weight: 400; }
+.up { color: var(--up); } .dn { color: var(--dn); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px;
+  background: #f1f3f5; color: #555; margin-right: 4px; }
+.tag.on { background: #e6f4ea; color: #188038; }
+.tag.off { background: #fdecec; color: #c5221f; }
+.tag.warn { background: #fef7e0; color: #b06000; }
+.kpis { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 150px; }
+.kpi .v { font-size: 22px; font-weight: 600; }
+.kpi .l { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.note { background: #fffbea; border: 1px solid #f5e6a8; border-radius: 10px; padding: 12px 16px;
+  font-size: 12.5px; color: #6b5600; margin-top: 16px; line-height: 1.7; }
+footer { margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>A股量化选股 · 每日看板</h1>
+  <div class="subtle">数据日 2026-12-28 收盘 · 覆盖核心池 10 只 · 生成 2026-12-29 15:29</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">-0.07%</div><div class="l">池内平均涨跌</div></div>
+    <div class="kpi"><div class="v">4/10</div><div class="l">上涨家数</div></div>
+    <div class="kpi"><div class="v">-0.12%</div><div class="l">涨跌中位</div></div>
+    <div class="kpi"><div class="v">1.13%</div><div class="l">平均换手</div></div>
+    <div class="kpi"><div class="v">0.84</div><div class="l">平均量比</div></div>
+  </div>
+
+  <div class="card">
+    <h2>策略族状态</h2>
+    <table>
+      <thead><tr><th>策略族</th><th>状态</th><th>样本数</th><th>胜率</th><th>扣费均收益</th><th>双倍摩擦</th><th>盈亏比</th><th>累计盈亏(元)</th><th>结论</th></tr></thead>
+      <tbody>
+<tr>
+  <td><b>业绩加速</b></td>
+  <td><span class="tag on">启用</span></td>
+  <td class="num">194</td>
+  <td class="num">53.1%</td>
+  <td class="num">1.49%</td>
+  <td class="num">1.18%</td>
+  <td class="num">1.74</td>
+  <td class="num">28,831</td>
+  <td class="sub">样本外有正期望</td>
+</tr>
+<tr>
+  <td><b>趋势突破</b></td>
+  <td><span class="tag on">启用</span></td>
+  <td class="num">96</td>
+  <td class="num">44.8%</td>
+  <td class="num">0.45%</td>
+  <td class="num">0.15%</td>
+  <td class="num">1.13</td>
+  <td class="num">4,309</td>
+  <td class="sub">样本外有正期望</td>
+</tr>
+<tr>
+  <td><b>量价异动</b></td>
+  <td><span class="tag off">已停用</span></td>
+  <td class="num">966</td>
+  <td class="num">42.3%</td>
+  <td class="num">-0.25%</td>
+  <td class="num">-0.55%</td>
+  <td class="num">0.91</td>
+  <td class="num">-23,877</td>
+  <td class="sub">样本外无证据，暂停使用</td>
+</tr>
+<tr>
+  <td><b>超跌修复</b></td>
+  <td><span class="tag off">已停用</span></td>
+  <td class="num">800</td>
+  <td class="num">47.4%</td>
+  <td class="num">-0.00%</td>
+  <td class="num">-0.30%</td>
+  <td class="num">1.00</td>
+  <td class="num">-43</td>
+  <td class="sub">样本外无证据，暂停使用</td>
+</tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>今日候选信号 <span class="subtle nd">（2026-12-28 收盘确认，次日开盘条件入场）</span></h2>
+    <table><thead><tr><th>名称</th><th>策略族</th><th>状态</th><th>收盘</th><th>防守位</th><th>触发依据</th></tr></thead><tbody>
+<tr>
+  <td><b>思源电气</b><span class="code">002028.SZ</span></td>
+  <td>业绩加速</td>
+  <td>启用</td>
+  <td class="num">104.53</td>
+  <td class="num">—</td>
+  <td class="sub">营收+27.0%|净利+13.2%|ROE9.0%|PE24.5</td>
+</tr>
+<tr>
+  <td><b>神马电力</b><span class="code">603530.SH</span></td>
+  <td>业绩加速</td>
+  <td>启用</td>
+  <td class="num">36.84</td>
+  <td class="num">—</td>
+  <td class="sub">营收+27.0%|净利+34.0%|ROE11.5%|PE34.0</td>
+</tr>
+<tr>
+  <td><b>四方股份</b><span class="code">601126.SH</span></td>
+  <td>超跌修复</td>
+  <td>停用</td>
+  <td class="num">25.65</td>
+  <td class="num">24.83</td>
+  <td class="sub">回撤-30.0%|RSI38|收阳企稳</td>
+</tr></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>核心池量价全景 <span class="subtle nd">（Wind 快照 · 按 60 日涨跌幅排序）</span></h2>
+    <table>
+      <thead><tr><th>名称</th><th>涨跌</th><th>收盘</th><th>换手</th><th>量比</th><th>20日</th><th>60日</th><th>年初至今</th><th>PE(TTM)</th><th>PB</th><th>总市值</th><th>信号</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="nm"><b>许继电气</b><span class="code">000400.SZ</span></td>
+  <td class="num up">0.04%</td>
+  <td class="num">25.50</td>
+  <td class="num">1.22%</td>
+  <td class="num">1.04</td>
+  <td class="num">-5.0%</td>
+  <td class="num">23.9%</td>
+  <td class="num">1.0%</td>
+  <td class="num">30.0</td>
+  <td class="num">2.09</td>
+  <td class="num">260亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>平高电气</b><span class="code">600312.SH</span></td>
+  <td class="num ">0.00%</td>
+  <td class="num">23.81</td>
+  <td class="num">0.98%</td>
+  <td class="num">0.96</td>
+  <td class="num">5.7%</td>
+  <td class="num">22.6%</td>
+  <td class="num">40.0%</td>
+  <td class="num">23.6</td>
+  <td class="num">2.78</td>
+  <td class="num">323亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>华能蒙电</b><span class="code">600863.SH</span></td>
+  <td class="num dn">-0.58%</td>
+  <td class="num">5.18</td>
+  <td class="num">0.91%</td>
+  <td class="num">1.19</td>
+  <td class="num">-5.1%</td>
+  <td class="num">9.3%</td>
+  <td class="num">21.0%</td>
+  <td class="num">17.8</td>
+  <td class="num">1.98</td>
+  <td class="num">405亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>宝新能源</b><span class="code">000690.SZ</span></td>
+  <td class="num up">0.37%</td>
+  <td class="num">5.46</td>
+  <td class="num">1.98%</td>
+  <td class="num">0.76</td>
+  <td class="num">-5.5%</td>
+  <td class="num">6.0%</td>
+  <td class="num">36.6%</td>
+  <td class="num">12.4</td>
+  <td class="num">0.92</td>
+  <td class="num">119亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>亚振家居</b><span class="code">603389.SH</span></td>
+  <td class="num dn">-0.46%</td>
+  <td class="num">43.40</td>
+  <td class="num">0.38%</td>
+  <td class="num">0.50</td>
+  <td class="num">-12.8%</td>
+  <td class="num">1.8%</td>
+  <td class="num">-3.9%</td>
+  <td class="num">-194.9</td>
+  <td class="num">57.73</td>
+  <td class="num">114亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>思源电气</b><span class="code">002028.SZ</span></td>
+  <td class="num up">0.80%</td>
+  <td class="num">104.53</td>
+  <td class="num">1.95%</td>
+  <td class="num">0.97</td>
+  <td class="num">-8.1%</td>
+  <td class="num">-13.5%</td>
+  <td class="num">-32.0%</td>
+  <td class="num">24.5</td>
+  <td class="num">4.72</td>
+  <td class="num">823亿</td>
+  <td><span class="tag on">业绩加速</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>神马电力</b><span class="code">603530.SH</span></td>
+  <td class="num dn">-0.99%</td>
+  <td class="num">36.84</td>
+  <td class="num">0.42%</td>
+  <td class="num">0.66</td>
+  <td class="num">10.1%</td>
+  <td class="num">-13.5%</td>
+  <td class="num">-9.7%</td>
+  <td class="num">34.0</td>
+  <td class="num">8.05</td>
+  <td class="num">159亿</td>
+  <td><span class="tag on">业绩加速</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>中国西电</b><span class="code">601179.SH</span></td>
+  <td class="num dn">-0.82%</td>
+  <td class="num">9.70</td>
+  <td class="num">0.68%</td>
+  <td class="num">0.80</td>
+  <td class="num">-8.8%</td>
+  <td class="num">-15.5%</td>
+  <td class="num">7.4%</td>
+  <td class="num">33.5</td>
+  <td class="num">2.11</td>
+  <td class="num">497亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>金盘科技</b><span class="code">688676.SH</span></td>
+  <td class="num dn">-0.25%</td>
+  <td class="num">47.76</td>
+  <td class="num">1.31%</td>
+  <td class="num">0.74</td>
+  <td class="num">-8.4%</td>
+  <td class="num">-20.3%</td>
+  <td class="num">-46.6%</td>
+  <td class="num">30.6</td>
+  <td class="num">4.26</td>
+  <td class="num">220亿</td>
+  <td><span class="tag">观察</span></td>
+</tr>
+<tr>
+  <td class="nm"><b>四方股份</b><span class="code">601126.SH</span></td>
+  <td class="num up">1.22%</td>
+  <td class="num">25.65</td>
+  <td class="num">1.53%</td>
+  <td class="num">0.74</td>
+  <td class="num">-13.6%</td>
+  <td class="num">-28.6%</td>
+  <td class="num">-12.8%</td>
+  <td class="num">24.5</td>
+  <td class="num">4.68</td>
+  <td class="num">214亿</td>
+  <td><span class="tag on">超跌修复</span></td>
+</tr></tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>口径声明：</b>价格与关键指标来自 Wind（前复权日K + 当日快照）。回测为日K「收盘确认 → 次日开盘条件入场」模拟，
+    含 T+1、涨跌停/停牌不可成交、跳空窗口、止损 2R 止盈、最长持有 5 个交易日，双边成本 0.15%、另测 2 倍摩擦。
+    每笔独立名义 1 万元，非实际账户收益。历史绩效不保证未来表现。
+  </div>
+
+  <footer>
+    量化选股系统 · 核心池 10 只 · 数据来源：万得 Wind 金融数据服务（行情/量价/估值）+ 公开财务披露（PIT 对齐）<br>
+    本页不构成投资建议，不自动下单。
+  </footer>
+</div>
+</body>
+</html>
