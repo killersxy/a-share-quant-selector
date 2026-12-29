@@ -1,0 +1,11 @@
+{
+  "total": 5585,
+  "kept": 5032,
+  "dropped": {
+    "bj": 360,
+    "st": 193,
+    "other": 0
+  },
+  "industryCovered": 5031,
+  "source": "ak.stock_info_a_code_name()"
+}

@@ -76,7 +76,7 @@ def fmt(v, nd=2, suffix=""):
     return str(v)
 
 
-def build_html(snap: pd.DataFrame, stats: dict, sig_last: pd.DataFrame) -> str:
+def build_html(snap: pd.DataFrame, stats: dict, sig_last: pd.DataFrame, ctx: dict | None = None) -> str:
     uni = json.loads((ROOT / "data" / "universe.json").read_text(encoding="utf-8"))
     name_of = {u["code"]: u["name"] for u in uni}
     trade_date = str(snap["最新交易日"].iloc[0])
@@ -235,6 +235,8 @@ footer {{ margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1
     </table>
   </div>
 
+  {build_market_section(ctx or {})}
+
   <div class="note">
     <b>口径声明：</b>价格与关键指标来自 Wind（前复权日K + 当日快照）。回测为日K「收盘确认 → 次日开盘条件入场」模拟，
     含 T+1、涨跌停/停牌不可成交、跳空窗口、止损 2R 止盈、最长持有 5 个交易日，双边成本 0.15%、另测 2 倍摩擦。
@@ -286,6 +288,100 @@ def build_evaluation(stats: dict, trades: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def load_market_context() -> dict:
+    """读取全市场验证结果与当日全市场信号（缺失时返回空 dict，不阻塞看板）。"""
+    ctx: dict = {"validation": None, "market_signals": None}
+    vp = OUT / "validation.json"
+    if vp.exists():
+        try:
+            ctx["validation"] = json.loads(vp.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            pass
+    ms_dir = OUT / "market_signals"
+    if ms_dir.exists():
+        files = sorted(ms_dir.glob("*.json"))
+        if files:
+            try:
+                ctx["market_signals"] = json.loads(files[-1].read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                pass
+    return ctx
+
+
+def build_market_section(ctx: dict) -> str:
+    """全市场验证 + 当日信号 的 HTML 片段。"""
+    val, ms = ctx.get("validation"), ctx.get("market_signals")
+    if not val and not ms:
+        return ""
+    parts = ['<div class="card"><h2>全市场验证 <span class="subtle nd">（5000+ 只，2019 年至今，含基准超额检验）</span></h2>']
+    if val:
+        fams = val.get("families", {})
+        rows = []
+        for fam, d in fams.items():
+            a = d.get("all", {})
+            if "mean" not in a:
+                continue
+            # 三重检验：全样本显著(t>2) + 三段同号为正 + 训练段非负
+            segs = [d.get("segments", {}).get(k, {}).get("mean") for k in ("2019-2021", "2022-2023", "2024-2026")]
+            tr = d.get("train", {}).get("mean")
+            passed = (a["mean"] > 0 and a.get("t", 0) > 2
+                      and all(x is not None and x > 0 for x in segs)
+                      and tr is not None and tr >= 0)
+            if passed:
+                sig_cls, sig_txt = "on", "通过三重检验"
+            elif a["mean"] > 0 and a.get("t", 0) > 2:
+                sig_cls, sig_txt = "warn", "仅全样本显著·待观察"
+            else:
+                sig_cls, sig_txt = "off", "无超额"
+            rows.append(
+                f'<tr><td><b>{d["cn"]}</b></td><td class="num">{a["n"]:,}</td>'
+                f'<td class="num">{fmt(a.get("gross"), 2, "%")}</td>'
+                f'<td class="num">{fmt(a.get("bench"), 2, "%")}</td>'
+                f'<td class="num"><b>{a["mean"]:+.2f}%</b></td>'
+                f'<td class="num">{a["t"]}</td>'
+                f'<td><span class="tag {sig_cls}">{sig_txt}</span></td></tr>'
+            )
+        parts.append(
+            '<table><thead><tr><th>策略族</th><th>笔数</th><th>策略毛收益</th><th>基准同期</th><th>超额</th><th>t值</th><th>判定</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>'
+        )
+        parts.append(
+            '<div class="note"><b>怎么看这张表：</b>超额 = 策略毛收益 − 同期全市场等权收益（同一持有区间）。'
+            '全市场 19.9 万笔样本下，<b>没有任何策略族通过「全样本显著 + 三段同号 + 训练段非负」三重检验</b>——'
+            '核心池 10 只的正期望属选池偏差（幸存者偏差），不能外推。'
+            '所以全市场信号只作观察项，不作买入依据。</div>'
+        )
+    parts.append('</div>')
+
+    if ms:
+        sigs = ms.get("signals", [])
+        by = ms.get("byFamily", {})
+        parts.append(
+            f'<div class="card"><h2>全市场当日信号 <span class="subtle nd">（{ms.get("date")} · 扫描 {ms.get("scanned", 0):,} 只 · 共 {len(sigs)} 条）</span></h2>'
+        )
+        if by:
+            chips = "".join(f'<span class="tag">{FAMILY_CN.get(k, k)} {v}</span>' for k, v in by.items())
+            parts.append(f'<div style="margin-bottom:10px">{chips}</div>')
+        if sigs:
+            rows = []
+            for s in sigs[:40]:
+                rows.append(
+                    f'<tr><td><b>{s.get("name")}</b><span class="code">{s.get("code")}</span></td>'
+                    f'<td>{FAMILY_CN.get(s.get("family"), s.get("family"))}</td>'
+                    f'<td class="num">{fmt(s.get("close"), 2)}</td>'
+                    f'<td class="sub">{s.get("reason", "")}</td></tr>'
+                )
+            more = f'<div class="subtle" style="margin-top:8px">仅显示前 40 条，完整清单见 output/market_signals/{ms.get("date")}.csv</div>' if len(sigs) > 40 else ""
+            parts.append(
+                '<table><thead><tr><th>名称</th><th>策略族</th><th>收盘</th><th>触发依据</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>{more}'
+            )
+        else:
+            parts.append('<div class="subtle">当日全市场无信号。</div>')
+        parts.append(f'<div class="note">{ms.get("note", "")}</div></div>')
+    return "".join(parts)
+
+
 def main() -> None:
     snap = load_snapshot()
     stats = json.loads((OUT / "family_stats.json").read_text(encoding="utf-8"))
@@ -300,7 +396,8 @@ def main() -> None:
         sig_last = sig.iloc[0:0]
     else:
         sig_last = sig[sig["date"] == last_date]
-    html = build_html(snap, stats, sig_last)
+    ctx = load_market_context()
+    html = build_html(snap, stats, sig_last, ctx)
     (OUT / "daily_report.html").write_text(html, encoding="utf-8")
     (OUT / "evaluation.md").write_text(build_evaluation(stats, trades), encoding="utf-8")
     print("已生成 output/daily_report.html 与 output/evaluation.md")

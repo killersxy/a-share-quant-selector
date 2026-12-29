@@ -30,8 +30,14 @@ BUDGET_FILE = ROOT / "data" / "wind_budget.json"
 
 NODE = shutil.which("node") or "/opt/homebrew/bin/node"
 
-# 每日 Wind 调用上限（含所有工具）。额度紧张时可下调。
-DAILY_LIMIT = 3  # 日常每日上限（1 次快照 + 2 次校验余量）
+# 每日 Wind 调用上限（含所有工具）。
+# 【实测单价 2026-12-29，见 Alice Market 后台扣分明细】
+#   get_stock_price_indicators  0.0001 分/次（A 股个股行情近乎免费）
+#   get_index_price_indicators  0.6    分/次（指数不免费，勿用于批量）
+#   get_fund_price_indicators   0.6    分/次（基金不免费，勿用于批量）
+# 结论：积分不是约束，真正的约束是「调用次数（约 1000 次/日）」与串行耗时。
+# 因此上限按次数设：日常 1 次快照（≤50 只）+ 候选精算余量。
+DAILY_LIMIT = 10  # 每日调用次数上限（10 次 ≈ 最多 500 只快照，约 0.001 分）
 
 
 def _today() -> str:

@@ -7,6 +7,13 @@ data/wind/kline/
 data/wind/snapshot.json
 data/wind/snapshot.pkl
 data/wind_budget.json
+data/market/kline/
+data/market/spot_*.json
+
+# 全市场回测明细体积过大（37M/53M），只入库汇总统计
+output/signals_market.csv
+output/trades_market.csv
+output/bench_market_daily.pkl
 
 # Python
 __pycache__/
