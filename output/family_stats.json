@@ -1,0 +1,42 @@
+{
+  "trend_breakout": {
+    "n": 96,
+    "winRate": 44.8,
+    "avgNet": 0.45,
+    "avgStress": 0.15,
+    "profitFactor": 1.13,
+    "totalPnL": 4309.0,
+    "maxDD": -1.16,
+    "trades": 96
+  },
+  "volume_anomaly": {
+    "n": 966,
+    "winRate": 42.3,
+    "avgNet": -0.25,
+    "avgStress": -0.55,
+    "profitFactor": 0.91,
+    "totalPnL": -23877.0,
+    "maxDD": -3.07,
+    "trades": 966
+  },
+  "earnings_accel": {
+    "n": 194,
+    "winRate": 53.1,
+    "avgNet": 1.49,
+    "avgStress": 1.18,
+    "profitFactor": 1.74,
+    "totalPnL": 28831.0,
+    "maxDD": -0.98,
+    "trades": 194
+  },
+  "oversold_rebound": {
+    "n": 800,
+    "winRate": 47.4,
+    "avgNet": -0.0,
+    "avgStress": -0.3,
+    "profitFactor": 1.0,
+    "totalPnL": -43.0,
+    "maxDD": -3.09,
+    "trades": 800
+  }
+}

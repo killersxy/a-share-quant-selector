@@ -1,0 +1,32 @@
+[
+  {
+    "code": "002028.SZ",
+    "name": "思源电气",
+    "date": "2026-12-28",
+    "family": "earnings_accel",
+    "action": "中线观察",
+    "stop": NaN,
+    "reason": "营收+27.0%|净利+13.2%|ROE9.0%|PE24.5",
+    "close": 104.53
+  },
+  {
+    "code": "603530.SH",
+    "name": "神马电力",
+    "date": "2026-12-28",
+    "family": "earnings_accel",
+    "action": "中线观察",
+    "stop": NaN,
+    "reason": "营收+27.0%|净利+34.0%|ROE11.5%|PE34.0",
+    "close": 36.84
+  },
+  {
+    "code": "601126.SH",
+    "name": "四方股份",
+    "date": "2026-12-28",
+    "family": "oversold_rebound",
+    "action": "左侧观察",
+    "stop": 24.83,
+    "reason": "回撤-30.0%|RSI38|收阳企稳",
+    "close": 25.65
+  }
+]

@@ -1,0 +1,14 @@
+# 原始行情与中间数据不入库（Wind 数据受许可约束，且体积大、可重建）
+data/cache/
+data/raw/
+data/panel/
+data/financial/
+data/wind/kline/
+data/wind/snapshot.json
+data/wind/snapshot.pkl
+data/wind_budget.json
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store
