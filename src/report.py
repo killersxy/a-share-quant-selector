@@ -292,7 +292,14 @@ def main() -> None:
     sig = pd.read_csv(OUT / "signals.csv")
     trades = pd.read_csv(OUT / "trades.csv")
     last_date = str(sig["date"].max())
-    sig_last = sig[sig["date"] == last_date]
+    # 候选只认「快照同一交易日」的信号；快照日无信号则候选为空，避免显示上一日旧信号
+    snap_date = str(snap["最新交易日"].iloc[0])
+    snap_date_cn = f"{snap_date[:4]}-{snap_date[4:6]}-{snap_date[6:]}"
+    if last_date != snap_date_cn:
+        print(f"[NOTE] 信号最新日 {last_date} 早于快照日 {snap_date_cn}，当日无信号（候选为空）")
+        sig_last = sig.iloc[0:0]
+    else:
+        sig_last = sig[sig["date"] == last_date]
     html = build_html(snap, stats, sig_last)
     (OUT / "daily_report.html").write_text(html, encoding="utf-8")
     (OUT / "evaluation.md").write_text(build_evaluation(stats, trades), encoding="utf-8")
